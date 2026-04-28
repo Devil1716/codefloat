@@ -1,0 +1,62 @@
+{
+  "name": "codefloat",
+  "version": "1.0.0",
+  "description": "A floating desktop clock, stopwatch, and coding contest timer for LeetCode and Codeforces practice.",
+  "main": "src/main.js",
+  "author": "Devil1716",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-packager . CodeFloat --platform=win32 --arch=x64 --out=release --overwrite --asar --prune=true",
+    "dist": "npm run pack",
+    "lint": "eslint src --ext .js"
+  },
+  "keywords": [
+    "electron",
+    "stopwatch",
+    "clock",
+    "leetcode",
+    "codeforces",
+    "floating"
+  ],
+  "build": {
+    "appId": "dev.devil1716.codefloat",
+    "productName": "CodeFloat",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.1",
+    "electron": "^41.3.0",
+    "electron-builder": "^26.0.12",
+    "eslint": "^9.25.1"
+  }
+}

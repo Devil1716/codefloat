@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeFloat</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell" data-mode="stopwatch">
+      <header class="titlebar">
+        <div class="brand">
+          <span class="signal"></span>
+          <span>CodeFloat</span>
+        </div>
+        <div class="window-actions">
+          <button class="icon-button" id="pinButton" title="Keep on top" aria-label="Keep on top">P</button>
+          <button class="icon-button" id="compactButton" title="Compact mode" aria-label="Compact mode">C</button>
+          <button class="icon-button" id="minimizeButton" title="Minimize" aria-label="Minimize">-</button>
+          <button class="icon-button danger" id="closeButton" title="Close" aria-label="Close">x</button>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div class="clock-row">
+          <span id="dateText">Today</span>
+          <span id="clockText">00:00</span>
+        </div>
+        <div class="main-time" id="mainTime">00:00.0</div>
+        <div class="mode-tabs" role="tablist" aria-label="Timer mode">
+          <button class="tab active" data-mode-button="stopwatch">Stopwatch</button>
+          <button class="tab" data-mode-button="countdown">Countdown</button>
+          <button class="tab" data-mode-button="sprint">Sprint</button>
+        </div>
+      </section>
+
+      <section class="control-grid">
+        <button class="primary" id="startPauseButton">Start</button>
+        <button id="lapButton">Lap</button>
+        <button id="resetButton">Reset</button>
+      </section>
+
+      <section class="panel countdown-panel">
+        <div class="panel-head">
+          <h2>Target</h2>
+          <span id="targetLabel">25 min</span>
+        </div>
+        <div class="preset-row">
+          <button data-minutes="15">15</button>
+          <button data-minutes="25" class="selected">25</button>
+          <button data-minutes="45">45</button>
+          <button data-minutes="90">90</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Problem Focus</h2>
+          <span id="paceText">Target 30m</span>
+        </div>
+        <div class="form-row">
+          <input id="problemInput" type="text" maxlength="48" placeholder="Problem name or round" />
+          <button id="saveProblemButton">Set</button>
+        </div>
+        <div class="problem-name" id="problemName">No active problem</div>
+      </section>
+
+      <section class="stats">
+        <div>
+          <span class="stat-value" id="solvedCount">0</span>
+          <span class="stat-label">Solved</span>
+        </div>
+        <div>
+          <span class="stat-value" id="attemptCount">0</span>
+          <span class="stat-label">Attempts</span>
+        </div>
+        <div>
+          <span class="stat-value" id="scoreText">0%</span>
+          <span class="stat-label">Accuracy</span>
+        </div>
+      </section>
+
+      <section class="control-grid small">
+        <button id="solvedButton">AC</button>
+        <button id="attemptButton">WA</button>
+        <button id="sessionResetButton">Clear</button>
+      </section>
+
+      <section class="panel laps-panel">
+        <div class="panel-head">
+          <h2>Laps</h2>
+          <span id="lapCount">0</span>
+        </div>
+        <ol id="lapsList"></ol>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
